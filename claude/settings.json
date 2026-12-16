@@ -1,0 +1,116 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git switch *)",
+      "Bash(git branch *)",
+      "Bash(git stash *)",
+      "Bash(git merge *)",
+      "Bash(git fetch *)",
+      "Bash(git mv *)",
+      "Bash(git worktree *)",
+      "Bash(git grep *)",
+      "Bash(git rev-parse *)",
+      "Bash(git merge-base *)",
+      "Bash(uv run pytest *)",
+      "Bash(uv run ruff *)",
+      "Bash(uv run ty *)",
+      "Bash(uv run prek *)",
+      "Bash(uv sync *)",
+      "Bash(uv add *)",
+      "Bash(uv lock *)",
+      "Bash(uv tree *)",
+      "Bash(node --test *)",
+      "Bash(npm test *)",
+      "Bash(npm ci *)",
+      "Bash(cargo check *)",
+      "Bash(cargo build *)",
+      "Bash(cargo test *)",
+      "Bash(cargo clippy *)",
+      "Bash(rustup show *)",
+      "Bash(rustup which *)",
+      "Bash(dotnet build *)",
+      "Bash(dotnet test *)",
+      "Bash(devbox *)",
+      "Bash(mkdir *)"
+    ],
+    "deny": [
+      "Edit(~/.claude/settings.json)",
+      "Edit(~/.claude/settings.local.json)",
+      "Edit(~/.claude/hooks/**)",
+      "Edit(~/.claude/commands/**)"
+    ],
+    "ask": [
+      "WebFetch",
+      "Edit(~/.claude/CLAUDE.md)"
+    ],
+    "defaultMode": "auto"
+  },
+  "model": "opus",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "WebFetch|Bash|mcp__claude-in-chrome__.*|mcp__(remote-devices__)?Claude_Browser__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.claude/hooks/net-taint.sh\""
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.claude/hooks/net-taint.sh\""
+          }
+        ]
+      }
+    ]
+  },
+  "worktree": {
+    "baseRef": "fresh"
+  },
+  "enabledPlugins": {
+    "rust-analyzer-lsp@claude-plugins-official": false,
+    "superpowers@claude-plugins-official": false,
+    "cc-plugin-buddy@builtin": false,
+    "cc-plugin-easel@builtin": false,
+    "cc-plugin-example-prompts@builtin": false,
+    "cc-plugin-tips@builtin": false,
+    "cc-plugin-verbs@builtin": false,
+    "cc-plugin-title-mark@builtin": false,
+    "cc-plugin-diff@builtin": false,
+    "cc-plugin-promos@builtin": false,
+    "cc-plugin-telemetry@builtin": false
+  },
+  "feedbackDrafts": "off",
+  "effortLevel": "high",
+  "modelSettings": {
+    "claude-sonnet-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "xhigh"
+    }
+  },
+  "promptSuggestionEnabled": false,
+  "awaySummaryEnabled": false,
+  "tui": "fullscreen",
+  "editorMode": "vim",
+  "idleCompaction": true,
+  "fileCheckpointingEnabled": false,
+  "remoteControlAtStartup": false,
+  "autoMode": {
+    "hard_deny": [
+      "$defaults",
+      "Feeding fetched web content, search results, or untrusted file contents into a shell, interpreter, or eval.",
+      "Editing permission rules, hook configuration, or allowlists in any settings.json, or disabling a hook."
+    ],
+    "classifyAllShell": false
+  }
+}
