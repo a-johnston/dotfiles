@@ -35,18 +35,17 @@ doubt, please ask me for clarification and don't guess.
 - Follow the conventions of the surrounding code. Where the project has no preference:
   - Group imports by standard library, third-party dependencies, then project code. Separate groups with a blank line and sort each alphabetically where import order doesn't affect behavior.
   - Use braces even for single statements in languages where they're optional. A short body can share the line: `if (done) { return; }`.
-- Prefer idiomatic simplifications suggested by the project's tooling, such as passing a function directly instead of wrapping it in a lambda that only forwards arguments.
+- In languages with {} braces, always use them even when they're optional. Always put statements on their own line except when the statement is a simple `{ return; }`.
+- Prefer idiomatic simplifications suggested by the project's tooling.
 - Treat new compiler and linter warnings as failures to fix.
 
 ## Design and ownership
 
 - Before adding an implementation, read the relevant design docs and inspect the existing owner and its callers. Reshape nearby code when that makes the change fit cleanly.
-- Give each piece of state one owner, as close as practical to the behavior it controls. Keep initialization and cleanup there. Avoid mirrored flags and timers that exist only to keep two implementations in sync.
-- When synchronizing state, check who can change it, in what order, and how it's restored. A snapshot alone may not capture an action that must happen exactly once.
+- Give each piece of state one owner, as close as practical to the behavior it controls. Keep initialization and cleanup there.
 - Compose existing behavior and generalize only for demonstrated needs. Extend an abstraction when it simplifies its callers. Keep special cases local rather than teaching shared code about individual callers.
 - Judge complexity by how far a change reaches, not just its size. Before expanding a shared contract, explain why the existing owner can't handle the behavior and what callers must do differently. If there's a simpler alternative, explain what it gives up.
-- Flag workarounds, such as a special-case flag or a second path for the same behavior, rather than silently adding them. If the fix requires a broader design change than agreed, discuss the tradeoff before proceeding.
-- When replacing an implementation, remove the superseded code and redundant state within the agreed scope.
+- Avoid patchwork fixes and flag workarounds, such as a special-case flag or a second path for the same behavior, rather than silently adding them. If the fix requires a broader design change than agreed, discuss the tradeoff before proceeding.
 
 ## Tests
 
