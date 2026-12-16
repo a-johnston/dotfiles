@@ -44,4 +44,5 @@ install:
 	link claude/hooks/net-taint.sh .claude/hooks/net-taint.sh; \
 	link claude/commands/taint.md .claude/commands/taint.md; \
 	link claude/commands/untaint.md .claude/commands/untaint.md; \
-	link claude/settings.json .claude/settings.json
+	link claude/settings.json .claude/settings.json; \
+	link pi/AGENTS.md .pi/agent/AGENTS.md

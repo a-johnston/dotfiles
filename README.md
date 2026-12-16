@@ -6,6 +6,10 @@ Run `make install` from a permanent, trusted checkout. The installer links missi
 
 `fish_functions/` and `fish_conf.d/` are linked file by file into `~/.config/fish/functions/` and `~/.config/fish/conf.d/`. The `rustup.fish` snippet expects Rustup's `~/.cargo/env.fish`.
 
+## Pi
+
+`pi/AGENTS.md` starts blank and is linked to `~/.pi/agent/AGENTS.md`. It is separate from the root `AGENTS.md`, which is linked to `~/AGENTS.md`.
+
 ## Claude Code
 
 `claude/settings.json` is the full user settings file, not a fragment. If you already use the network-taint hook with an absolute home path, the new settings will differ: both hook entries now resolve the script through `$HOME`. Review and back up your existing settings before installing the link.
