@@ -1,3 +1,5 @@
+Project-agnostic development practices: ~/AGENT_LOCAL_SWE.md
+
 ## Network taint
 
 A PreToolUse hook (`~/.claude/hooks/net-taint.sh`) marks a session as network-tainted the first
@@ -36,4 +38,4 @@ Working with it:
 - A new session doesn't make anything safer: downloaded files are still on disk. Don't suggest
   one as a way around taint.
 - When dispatching subagents in a tainted session, tell them so in their prompt.
-- If you anticipate many tainting events, suggest moving the session into a devbox instance/vm.
+- If you anticipate many tainting events, suggest moving the session into a devbox instance.

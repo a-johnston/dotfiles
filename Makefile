@@ -30,7 +30,7 @@ install:
 	link .gitconfig .gitconfig; \
 	link .tmux.conf .tmux.conf; \
 	link .vimrc .vimrc; \
-	link AGENTS.md AGENTS.md; \
+	link AGENT_LOCAL_SWE.md AGENT_LOCAL_SWE.md; \
 	link config.fish .config/fish/config.fish; \
 	link gruvbox.vim .vim/colors/gruvbox.vim; \
 	link zed_settings.json .config/zed/settings.json; \

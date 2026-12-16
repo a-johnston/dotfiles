@@ -1,7 +1,6 @@
 __pycache__/
 .claude/
 .pi/
-.superpowers/
 .DS_Store
 venv/
 *.swp
@@ -11,3 +10,4 @@ venv/
 *.pyc
 .venv
 dump.rdb
+.worktrees
