@@ -1,18 +1,40 @@
-sync:
-	cp ~/.gitignore .
-	cp ~/.gitconfig .
-	cp ~/.tmux.conf .
-	cp ~/.vimrc .
-	cp ~/.config/fish/config.fish .
-	cp ~/.config/fish/functions/* fish_functions/
-	cp ~/.config/zed/settings.json zed_settings.json
+.PHONY: install
 
+# The checkout is the source of truth; only replace identical copies.
 install:
-	cp .gitignore ~
-	cp .gitconfig ~
-	cp .tmux.conf ~
-	cp .vimrc ~
-	cp config.fish ~/.config/fish
-	cp fish_functions/* ~/.config/fish/functions
-	cp gruvbox.vim ~/.vim/colors
-	cp zed_settings.json ~/.config/zed/settings.json
+	@set -eu; \
+	repo=$$(pwd -P); \
+	link() { \
+		src="$$repo/$$1"; \
+		dest="$${HOME:?HOME must be set}/$$2"; \
+		if [ ! -f "$$src" ]; then \
+			printf 'Missing source file: %s\n' "$$src" >&2; \
+			return 1; \
+		fi; \
+		if [ -L "$$dest" ] && [ "$$dest" -ef "$$src" ]; then \
+			return 0; \
+		elif [ "$$dest" -ef "$$src" ]; then \
+			printf 'Refusing to link %s to itself\n' "$$dest" >&2; \
+			return 1; \
+		elif [ -f "$$dest" ] && [ ! -L "$$dest" ] && cmp -s "$$src" "$$dest"; then \
+			ln -sfn "$$src" "$$dest"; \
+		elif [ -e "$$dest" ] || [ -L "$$dest" ]; then \
+			printf 'Refusing to replace %s; compare it with %s before moving it aside\n' "$$dest" "$$src" >&2; \
+			return 1; \
+		else \
+			mkdir -p "$${dest%/*}"; \
+			ln -s "$$src" "$$dest"; \
+		fi; \
+	}; \
+	link .gitignore .gitignore; \
+	link .gitconfig .gitconfig; \
+	link .tmux.conf .tmux.conf; \
+	link .vimrc .vimrc; \
+	link AGENTS.md AGENTS.md; \
+	link config.fish .config/fish/config.fish; \
+	link gruvbox.vim .vim/colors/gruvbox.vim; \
+	link zed_settings.json .config/zed/settings.json; \
+	for file in fish_functions/*.fish; do \
+		[ -f "$$file" ] || continue; \
+		link "$$file" ".config/fish/functions/$${file##*/}"; \
+	done
