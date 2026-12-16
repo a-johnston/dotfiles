@@ -15,8 +15,6 @@ if type -q devbox
     alias box devbox
 end
 
-autovenv
-
 alias gs "git status"
 alias cm "git commit -a -m"
 alias ane "git commit -a --amend --no-edit"
