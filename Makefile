@@ -34,7 +34,9 @@ install:
 	link config.fish .config/fish/config.fish; \
 	link gruvbox.vim .vim/colors/gruvbox.vim; \
 	link zed_settings.json .config/zed/settings.json; \
-	for file in fish_functions/*.fish; do \
-		[ -f "$$file" ] || continue; \
-		link "$$file" ".config/fish/functions/$${file##*/}"; \
+	for dir in functions conf.d; do \
+		for file in fish_"$$dir"/*.fish; do \
+			[ -f "$$file" ] || continue; \
+			link "$$file" ".config/fish/$$dir/$${file##*/}"; \
+		done; \
 	done
