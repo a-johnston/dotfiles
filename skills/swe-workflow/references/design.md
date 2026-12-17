@@ -22,14 +22,26 @@ steps, what each delivers, what later steps need, and how to verify the result. 
 failure modes and gaps in the checks for review. Describe behavior, not test names or code
 structure, unless a specific contract matters.
 
-When the work needs several plans, keep an overview of the parts that can land separately,
-their order, and decisions they share. Plan the next part in detail against the actual code.
-Revisit later plans as earlier parts land.
+When the work needs several plans, use the shared ledger for the overview. Link to any
+existing design rather than duplicating it. Plan the next part in detail against the actual
+code. Revisit later plans as earlier parts land.
 
 Write a design document when requested, required by the project, or useful as a shared reference
 across parts. Use the project's location or `docs/designs/YYYY-MM-DD-<topic>.md` on the work
-branch. Use the ledger for resuming work, not a second copy of the design.
+branch.
 
 A written design should record the agreement, not introduce new decisions by implication.
 Surface any new tradeoff, departure, or unresolved question in the conversation and settle it
 before relying on it. Don't require the user to find changes by rereading the document.
+
+## Plan how to validate decisions
+
+If a choice depends on seeing the result, put a checkpoint in the plan **before** the work
+that assumes the answer. Name the decision, what the agent can check, and what the user
+needs to judge. For example, clip coverage can be tested; choosing between two motions may
+need a side-by-side comparison.
+
+Reuse existing checks where possible. Otherwise plan the smallest useful aid: a fixture,
+diagnostic, preview, or sample output. Include how to run it, where to inspect the result,
+and which work waits for the answer. Keep reusable checks with the project; keep one-off
+files out of commits and available through review, then clean up what you created.

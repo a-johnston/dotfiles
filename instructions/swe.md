@@ -44,7 +44,7 @@ This file covers general agentic development practices I prefer to use across pr
 
 ## Changes
 
-- Unless explicitly told otherwise, make each independent unit of work in its own branch and worktree under `.worktrees/<name>` created from the target integration branch prior to any edits. Put all associated code, test, documentation, and bookkeeping changes in that worktree. Continue follow-up work and review iterations within the same worktree.
+- Create a branch and worktree under `.worktrees/<name>` from the target integration branch before the first edit of each independent unit of work. This includes standalone specs, plans, instructions, and bookkeeping. A repository rule to edit `main` directly is not permission to do so. Keep associated changes and review iterations in the same worktree.
 - Leave unrelated work and existing uncommitted changes intact.
 - Run the project's default fast test suite after each coherent source change, even when the changed code isn't directly covered.
 - Before asking to land, run the project's required checks (e.g. linters) and any additional checks warranted by the affected behavior (e.g. specific slow/integration tests).

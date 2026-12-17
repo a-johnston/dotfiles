@@ -5,8 +5,10 @@ description: Use for changes to code or project docs beyond a quick fix, softwar
 
 # Software engineering workflow
 
-Follow personal and project instructions for worktrees, checks, commits, and landing. Set up
-any required worktree **before the first repository edit**, including a spec or plan.
+Follow the user's worktree, landing, and push policies even if repository instructions differ.
+Only the user can grant an exception. Set up the worktree **before the first repository edit**,
+including a spec or plan. Follow project instructions for tooling and checks.
+
 If asked for just one stage, do that stage and stop. For a standalone review, use
 [references/review.md](references/review.md) and report findings without making changes.
 
@@ -36,6 +38,9 @@ what behavior is still undecided, and how far does the implementation reach?
   when they help clarify behavior. Check that a failure demonstrates the intended problem,
   not just a missing implementation detail. Use integration checks, diagnostics, or specific
   manual checks where they give better evidence.
+- When later work depends on human judgment, prepare the agreed evidence first. Say what you
+  verified, show the user how to inspect the result, and ask for the decision. Wait for it
+  before proceeding with dependent work. That decision isn't approval to land.
 - Work in this session by default. Delegate only when authorized and supported; see
   [references/subagents.md](references/subagents.md) for sequential and parallel work.
 
@@ -45,9 +50,19 @@ Start a short, disposable ledger as soon as losing context would mean repeating 
 work or guessing at a decision. Don't try to predict compaction. Before a handoff, check
 whether someone with just the checkout and the request could pick up where you left off.
 
-In a Git worktree, use `ledger.md` under the directory reported by `git rev-parse --absolute-git-dir`
-from that worktree. Never commit it. If unavailable, put the essentials in the handoff.
-Keep it current rather than appending a transcript:
+Match the ledger's lifetime to the work. Run these Git commands in the working checkout:
+
+- **One worktree:** keep `ledger.md` under `git rev-parse --absolute-git-dir`. Removing a
+  linked worktree deletes that directory.
+- **Several worktrees in one clone:** use `swe-workflow/<effort>.md` under the directory from
+  `git rev-parse --path-format=absolute --git-common-dir`. Reuse one stable name across branches.
+  The coordinator maintains the overview: parts, dependencies, shared decisions, and next step.
+  Before removing **each** worktree, carry forward anything later parts need, even if the work
+  started with only a local ledger. Retire the overview only when the whole effort ends.
+
+Never commit ledgers. Give the next agent the path. Git doesn't transfer these files between
+clones; include the essentials in the handoff if the next agent can't access them. Keep only
+what's needed to resume, not a transcript:
 
 - The intended outcome, decisions and reasons not evident from the code, and open questions.
 - Where to resume, blockers, and costly investigations or verification gaps worth remembering.

@@ -22,8 +22,9 @@ Ask for a read-only review. Otherwise apply the same checks yourself.
   the actual code. Look beyond that list for errors, partial failure, interruption, concurrency,
   and unusual input where relevant.
 - **Evidence:** would the checks catch the behavior breaking? Do they exercise the real
-  integration? Identify what wasn't verified. In a read-only review, run only permitted,
-  non-mutating checks.
+  integration? For a human checkpoint, did the user judge the result being shipped, or was
+  the preview merely generated? Identify what wasn't verified. In a read-only review, run
+  only permitted, non-mutating checks.
 - **Documentation:** do the instructions and examples match the resulting behavior?
 
 Report findings in order of impact and likelihood. Rare data loss can outweigh common polish
