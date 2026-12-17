@@ -37,7 +37,6 @@ link .gitignore
 link .gitconfig
 link .tmux.conf
 link .vimrc
-link AGENT_LOCAL_SWE.md
 link config.fish .config/fish/config.fish
 link gruvbox.vim .vim/colors/gruvbox.vim
 link zed_settings.json .config/zed/settings.json
@@ -47,6 +46,12 @@ for dir in functions conf.d; do
         [ -f "$file" ] || continue
         link "fish_$dir/${file##*/}" ".config/fish/$dir/${file##*/}"
     done
+done
+
+for file in "$repo"/instructions/*.md; do
+    [ -f "$file" ] || continue
+    name=${file##*/}
+    link "instructions/$name" ".agents/instructions/$name"
 done
 
 link claude/CLAUDE.md .claude/CLAUDE.md
