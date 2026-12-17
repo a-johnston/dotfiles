@@ -20,5 +20,8 @@ alias cm "git commit -a -m"
 alias ane "git commit -a --amend --no-edit"
 alias ae "git commit -a --amend"
 
-# Load the PWD handler after conf.d finishes setting up PATH, so the venv wins.
-autovenv
+# Run after conf.d sets up PATH. Only the explicit command may grant trust.
+function _autovenv_on_pwd --on-variable PWD
+    autovenv --auto
+end
+_autovenv_on_pwd
