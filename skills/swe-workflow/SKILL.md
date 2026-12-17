@@ -34,10 +34,18 @@ what behavior is still undecided, and how far does the implementation reach?
 - Verify consequential assumptions about dependencies. Start with the relevant version's
   documentation. Check source or run a focused experiment when the contract is unclear;
   inspect source when specifically asked. Distinguish guarantees, observations, and guesses.
+- Before moving, replacing, or deleting assets or definitions, trace their consumers,
+  including name or ID lookups. Check what behavior must carry over and account for
+  intentional exceptions in verification.
+- Reproduce bugs under the user's relevant conditions and confirm the check can detect the
+  symptom. If either is missing, say what remains unverified.
 - Prefer a failing regression test for a reproducible bug. For other changes, write tests first
   when they help clarify behavior. Check that a failure demonstrates the intended problem,
   not just a missing implementation detail. Use integration checks, diagnostics, or specific
   manual checks where they give better evidence.
+- Baseline noisy or failure-prone diagnostics on the branch's starting revision, before edits
+  when practical. Match the toolchain, options, inputs, and seeds. If you can't compare,
+  report the gap rather than assuming a regression.
 - When later work depends on human judgment, prepare the agreed evidence first. Say what you
   verified, show the user how to inspect the result, and ask for the decision. Wait for it
   before proceeding with dependent work. That decision isn't approval to land.
