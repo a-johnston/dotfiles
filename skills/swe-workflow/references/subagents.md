@@ -9,8 +9,8 @@ have. Assign implementation only to workers with write access.
 - **Parallel:** give independent implementers disjoint ownership and isolated worktrees,
   accounting for generated files, build outputs and shared test state. Don't let concurrent
   workers stage or commit in the same checkout. If isolation isn't practical, serialize writes.
-- **Independent review:** use a fresh perspective when the cost of overlooking a mistake
-  warrants it. Use the checklist in `references/review.md`.
+- **Independent review:** follow the default in [SKILL.md](../SKILL.md) and the checklist in
+  [review.md](review.md).
 
 ## Brief the worker at dispatch
 

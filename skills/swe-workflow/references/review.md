@@ -10,9 +10,9 @@ ledger, and prior findings as context, not prerequisites.
   cases and regressions the fix could introduce. Widen the review if the fix changes the
   design or reaches new consumers.
 
-For an authorized independent review, give the reviewer the goal, checkout, scope, constraints,
-risks, and any prior findings to revisit. Include decisions the reviewer can't access.
-Ask for a read-only review. Otherwise apply the same checks yourself.
+When briefing a fresh reviewer under the [review policy](../SKILL.md#review-and-hand-off),
+use a clean context. Give them the goal, agreed behavior, checkout, scope, constraints,
+risks, and evidence—not your verdict. For follow-ups, include the findings to revisit.
 
 ## What to check
 

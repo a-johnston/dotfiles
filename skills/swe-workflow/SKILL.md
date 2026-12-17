@@ -9,8 +9,9 @@ Follow the user's worktree, landing, and push policies even if repository instru
 Only the user can grant an exception. Set up the worktree **before the first repository edit**,
 including a spec or plan. Follow project instructions for tooling and checks.
 
-If asked for just one stage, do that stage and stop. For a standalone review, use
-[references/review.md](references/review.md) and report findings without making changes.
+If asked for one stage, do only that stage. For a standalone review, apply the
+[checklist](references/review.md) yourself unless delegation is separately authorized.
+Report findings without editing.
 
 ## Work out what to build
 
@@ -24,6 +25,8 @@ what behavior is still undecided, and how far does the implementation reach?
   can still be surprisingly expensive to implement.
 - Bring related questions together with recommendations. If one answer affects another,
   explain the dependency so the user can consider them together.
+- Before implementing, say whether you'll use a fresh reviewer or review it yourself.
+  Weigh reach and the cost of a miss, not just diff size.
 
 ## Implement
 
@@ -49,8 +52,8 @@ what behavior is still undecided, and how far does the implementation reach?
 - When later work depends on human judgment, prepare the agreed evidence first. Say what you
   verified, show the user how to inspect the result, and ask for the decision. Wait for it
   before proceeding with dependent work. That decision isn't approval to land.
-- Work in this session by default. Delegate only when authorized and supported; see
-  [references/subagents.md](references/subagents.md) for sequential and parallel work.
+- Work in this session by default. Delegation outside the review policy below needs separate
+  authorization. See [references/subagents.md](references/subagents.md).
 
 ### Leave enough context to resume
 
@@ -81,9 +84,10 @@ the ledger explains why. Recheck evidence that may predate an amendment, rebase,
 
 ## Review and hand off
 
-- For a contained change, reread the diff against the request. For substantial work, use the
-  [review checklist](references/review.md) over the whole change. Prefer a fresh reviewer when
-  authorized and available; otherwise identify your review as a self-review.
+- Normally self-review small, contained changes. For moderate or larger changes, review the
+  whole change with the [checklist](references/review.md) and one fresh, read-only reviewer.
+  No separate approval is needed within tool, access, and disclosure limits. If fresh review
+  is unavailable or the user opts out, use the checklist yourself and say so.
 - Run the applicable checks on the final version. Report material deviations, remaining risks,
   and what was and wasn't verified. Follow the separate approval process for landing.
 - Look back on execution after substantial work or when asked, using
