@@ -4,8 +4,13 @@ set -eu
 : "${HOME:?HOME must be set}"
 repo=$(CDPATH= cd -P "$(dirname "$0")" && pwd -P)
 
-# The checkout is the source of truth; only replace identical regular files.
+failures=0
 link() {
+    try_link "$@" || failures=$((failures + 1))
+}
+
+# The checkout is the source of truth; only replace identical regular files.
+try_link() {
     src="$repo/$1"
     dest="$HOME/${2-$1}"
     if [ ! -f "$src" ] && [ ! -d "$src" ]; then
@@ -17,14 +22,15 @@ link() {
         printf 'Refusing to link %s to itself\n' "$dest" >&2
         return 1
     elif [ -f "$src" ] && [ -f "$dest" ] && [ ! -L "$dest" ] && cmp -s "$src" "$dest"; then
-        ln -sf "$src" "$dest"
+        ln -sf "$src" "$dest" && return 0
     elif [ -e "$dest" ] || [ -L "$dest" ]; then
         printf 'Refusing to replace %s; compare it with %s before moving it aside\n' "$dest" "$src" >&2
         return 1
     else
-        mkdir -p "${dest%/*}"
-        ln -s "$src" "$dest"
+        mkdir -p "${dest%/*}" && ln -s "$src" "$dest" && return 0
     fi
+    printf 'Failed to link %s to %s\n' "$dest" "$src" >&2
+    return 1
 }
 
 link .gitignore
@@ -57,3 +63,8 @@ for skill in "$repo"/skills/*; do
     link "skills/$name" ".claude/skills/$name"
     link "skills/$name" ".pi/agent/skills/$name"
 done
+
+if [ "$failures" -ne 0 ]; then
+    printf 'Failed links: %d\n' "$failures" >&2
+    exit 1
+fi

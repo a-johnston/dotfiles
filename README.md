@@ -1,6 +1,6 @@
 # Dotfiles
 
-Run `./install.sh` from a permanent, trusted checkout. The installer links missing paths and replaces identical regular files with symlinks. If it stops on a conflict, compare the two files, keep any changes you want, and back up the conflicting file before rerunning. Files not managed by this repository are left alone.
+Run `./install.sh` from a permanent, trusted checkout. The installer links missing paths and replaces identical regular files with symlinks. It leaves conflicts untouched, reports each failure, and tries the remaining links before exiting nonzero if any failed. Compare and back up conflicting files before moving them aside and rerunning the script.
 
 ## Fish
 
