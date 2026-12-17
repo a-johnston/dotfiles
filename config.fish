@@ -20,7 +20,6 @@ alias cm "git commit -a -m"
 alias ane "git commit -a --amend --no-edit"
 alias ae "git commit -a --amend"
 
-# Run after conf.d sets up PATH. Only the explicit command may grant trust.
 function _autovenv_on_pwd --on-variable PWD
     autovenv --auto
 end
