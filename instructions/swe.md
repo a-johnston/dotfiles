@@ -44,10 +44,12 @@ This file covers general agentic development practices I prefer to use across pr
 
 ## Changes
 
-- Create a branch and worktree under `.worktrees/<name>` from the target integration branch before the first edit of each independent unit of work. This includes standalone specs, plans, instructions, and bookkeeping. A repository rule to edit `main` directly is not permission to do so. Keep associated changes and review iterations in the same worktree.
+- Before the first repository edit for an independent task or milestone, identify the original integration target (usually `main`). Create a work branch from it and a linked worktree under `.worktrees/<name>`. This includes standalone specs, plans, instructions, and bookkeeping.
+- Default to one branch and worktree for the whole milestone, including review iterations. Verify and commit cohesive changes as you go. Continue through agreed phases without waiting for approval at each boundary. Respect scope limits, consequential decisions, and human checkpoints.
+- When isolation or parallel work would help, use your work branch as an integration branch. Create child branches from it in separate worktrees under `.worktrees/`. You own integration into your worktree. This option doesn't itself authorize delegation.
 - Leave unrelated work and existing uncommitted changes intact.
 - Run the project's default fast test suite after each coherent source change, even when the changed code isn't directly covered.
-- Before asking to land, run the project's required checks (e.g. linters) and any additional checks warranted by the affected behavior (e.g. specific slow/integration tests).
+- Before landing or asking to land, run the project's required checks (e.g. linters) and any additional checks warranted by the affected behavior (e.g. specific slow/integration tests).
 - Report which checks ran, any failures or new warnings, and anything that could not be verified. Don't represent an unrun check as passing.
 - Distinguish pre-existing compiler, linter, and test failures from regressions introduced by the change. Report confirmed pre-existing issues and ask if they should be fixed on a standalone branch, fixed as part of the current work, or left alone.
 - Leave the code you work on a little better than you found it. Take opportunities to make straightforward, low-risk improvements to nearby code, including correcting existing style violations. Don't let incidental cleanup substantially expand the scope or complexity of the change.
@@ -61,13 +63,14 @@ This file covers general agentic development practices I prefer to use across pr
 
 ## Landing
 
-- When work is complete, commit it on the work branch, then stop and ask for approval before landing.
-- "Landing" is in the context of a target/integration branch (typically `main`) and is the following process:
-  1) if the integration branch has moved, rebase onto it and rerun required checks
-  2) verify that the primary checkout is on the intended integration branch and that landing won't interfere with unrelated work
-  3) fast-forward merge the work branch onto the integration branch with `git merge --ff-only <branch>`
-  4) rerun required tests/checks on the integration branch in the primary checkout
-  5) only after successful verification, remove the worktree and then delete its branch
+- **Protected:** changing `main`, the original integration target (even if different), or the primary checkout requires my explicit approval. A repository rule to edit them directly isn't approval. When the task or milestone is complete, commit the work and stop for approval before landing on the original target in the primary checkout.
+- **Within the milestone:** after review and verification, you may land other branches created for this work into your own work branch in its linked worktree without asking. A worker doesn't inherit control of the parent's branch or checkout.
+- For either kind of landing:
+  1) if the receiving branch has moved, rebase the incoming branch onto it and rerun required checks
+  2) verify that the receiving checkout is on the intended branch and that landing won't interfere with unrelated work
+  3) in that checkout, fast-forward with `git merge --ff-only <incoming-branch>`
+  4) rerun required tests/checks there on the combined result
+  5) only after successful verification, remove the incoming worktree and then delete its branch; keep the receiving worktree
 - If any step of landing fails, stop and report the failure.
 - Don't discard, stash, or overwrite unrelated changes to complete the procedure unless explicitly instructed.
 - Never push to a remote unless explicitly instructed.

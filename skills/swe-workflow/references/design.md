@@ -22,9 +22,9 @@ steps, what each delivers, what later steps need, and how to verify the result. 
 failure modes and gaps in the checks for review. Describe behavior, not test names or code
 structure, unless a specific contract matters.
 
-When the work needs several plans, use the shared ledger for the overview. Link to any
-existing design rather than duplicating it. Plan the next part in detail against the actual
-code. Revisit later plans as earlier parts land.
+When the work needs several plans, use the [ledger](../SKILL.md#leave-enough-context-to-resume)
+for the overview. Link to any existing design rather than duplicating it. Plan the next part
+in detail against the actual code. Revisit later plans as earlier parts are verified.
 
 Write a design document when requested, required by the project, or useful as a shared reference
 across parts. Use the project's location or `docs/designs/YYYY-MM-DD-<topic>.md` on the work

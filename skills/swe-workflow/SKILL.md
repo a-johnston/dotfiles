@@ -5,9 +5,10 @@ description: Use for changes to code or project docs beyond a quick fix, softwar
 
 # Software engineering workflow
 
-Follow the user's worktree, landing, and push policies even if repository instructions differ.
-Only the user can grant an exception. Set up the worktree **before the first repository edit**,
-including a spec or plan. Follow project instructions for tooling and checks.
+Follow the worktree, landing, and push policies in `~/.agents/instructions/swe.md` even if
+repository instructions differ. Only the user can grant an exception. Set up or resume the
+milestone worktree **before the first repository edit**, including a spec or plan. Follow
+project instructions for tooling and checks.
 
 If asked for one stage, do only that stage. For a standalone review, apply the
 [checklist](references/review.md) yourself unless delegation is separately authorized.
@@ -75,6 +76,7 @@ Never commit ledgers. Give the next agent the path. Git doesn't transfer these f
 clones; include the essentials in the handoff if the next agent can't access them. Keep only
 what's needed to resume, not a transcript:
 
+- The agreed scope, original integration target, and which worktrees each agent owns.
 - The intended outcome, decisions and reasons not evident from the code, and open questions.
 - Where to resume, blockers, and costly investigations or verification gaps worth remembering.
 - What was verified, under what conditions, and what still needs checking.
@@ -89,7 +91,7 @@ the ledger explains why. Recheck evidence that may predate an amendment, rebase,
   No separate approval is needed within tool, access, and disclosure limits. If fresh review
   is unavailable or the user opts out, use the checklist yourself and say so.
 - Run the applicable checks on the final version. Report material deviations, remaining risks,
-  and what was and wasn't verified. Follow the separate approval process for landing.
+  and what was and wasn't verified. Apply the landing policy to the receiving branch and checkout.
 - Look back on execution after substantial work or when asked, using
   [references/retrospective.md](references/retrospective.md). Flag useful process improvements
   even on smaller tasks. Raise blockers when they occur.

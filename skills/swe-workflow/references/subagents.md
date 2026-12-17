@@ -17,11 +17,13 @@ have. Assign implementation only to workers with write access.
 Give the worker enough to act without replaying the whole discussion:
 
 - The outcome, boundaries, decisions that matter and questions to bring back.
-- The checkout, files they own, current contracts, and what downstream work relies on.
+- The assigned checkout, files they own, current contracts, and what downstream work relies on.
+  For a child branch, name the parent branch and who will integrate the result.
 - Applicable instructions and restrictions, including network taint if present.
 - How to verify the result, and what to report: changes, evidence, unresolved risks and any
   friction that made execution or verification harder than expected.
 
 When model selection is permitted, reserve the most capable model for review where useful.
-The coordinator owns integration. Inspect the actual changes, reconcile them with the agreed
-design, and verify the combined behavior rather than relying on individual success reports.
+Implementers commit on their assigned branches and leave integration to the coordinator.
+As coordinator, inspect the changes, reconcile them with the agreed design, and verify the
+combined behavior rather than relying on individual success reports.
