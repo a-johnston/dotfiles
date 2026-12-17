@@ -60,6 +60,7 @@ link claude/commands/taint.md .claude/commands/taint.md
 link claude/commands/untaint.md .claude/commands/untaint.md
 link claude/settings.json .claude/settings.json
 link pi/AGENTS.md .pi/agent/AGENTS.md
+link pi/hide-providers.json .pi/agent/hide-providers.json
 
 # Link each bundle, not the parent directory shared with other skill installers.
 for skill in "$repo"/skills/*; do
