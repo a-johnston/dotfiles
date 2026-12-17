@@ -1,14 +1,14 @@
 # Dotfiles
 
-Run `make install` from a permanent, trusted checkout. The installer links missing files and replaces identical copies with symlinks. If it stops on a conflict, compare the two files, keep any changes you want, and back up the conflicting file before rerunning. Files not managed by this repository are left alone.
+Run `./install.sh` from a permanent, trusted checkout. The installer links missing files and replaces identical copies with symlinks. If it stops on a conflict, compare the two files, keep any changes you want, and back up the conflicting file before rerunning. Files not managed by this repository are left alone.
 
 ## Fish
 
 `fish_functions/` and `fish_conf.d/` are linked file by file into `~/.config/fish/functions/` and `~/.config/fish/conf.d/`. The `rustup.fish` snippet expects Rustup's `~/.cargo/env.fish`.
 
-## Pi
+## Agent instructions
 
-`pi/AGENTS.md` starts blank and is linked to `~/.pi/agent/AGENTS.md`. It is separate from the root `AGENTS.md`, which is linked to `~/AGENTS.md`.
+`pi/AGENTS.md` and `claude/CLAUDE.md` link to `~/.pi/agent/AGENTS.md` and `~/.claude/CLAUDE.md`, respectively. Both point agents to `~/AGENT_LOCAL_SWE.md` for shared development practices.
 
 ## Claude Code
 
