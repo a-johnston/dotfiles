@@ -1,6 +1,6 @@
 # Dotfiles
 
-Run `./install.sh` from a permanent, trusted checkout. The installer links missing files and replaces identical copies with symlinks. If it stops on a conflict, compare the two files, keep any changes you want, and back up the conflicting file before rerunning. Files not managed by this repository are left alone.
+Run `./install.sh` from a permanent, trusted checkout. The installer links missing paths and replaces identical regular files with symlinks. If it stops on a conflict, compare the two files, keep any changes you want, and back up the conflicting file before rerunning. Files not managed by this repository are left alone.
 
 ## Fish
 
@@ -8,7 +8,13 @@ Run `./install.sh` from a permanent, trusted checkout. The installer links missi
 
 ## Agent instructions
 
-`pi/AGENTS.md` and `claude/CLAUDE.md` link to `~/.pi/agent/AGENTS.md` and `~/.claude/CLAUDE.md`, respectively. Both point agents to `~/AGENT_LOCAL_SWE.md` for shared development practices.
+The installer links `~/.pi/agent/AGENTS.md` to `pi/AGENTS.md` and `~/.claude/CLAUDE.md` to `claude/CLAUDE.md`. Both point agents to `~/AGENT_LOCAL_SWE.md` for shared development practices.
+
+## Shared skills
+
+Add a directory `skills/<name>/` containing `SKILL.md` and any supporting files. Match the frontmatter `name` to the directory name. Run `./install.sh` to link each skill into both `~/.claude/skills/` and `~/.pi/agent/skills/`. Edits in this checkout are shared; unrelated skills and installer-managed directories such as `synced/` stay separate. The installer won't replace an existing skill directory.
+
+If you have the old Claude `~/.claude/skills/workflow/`, compare it with `skills/swe-workflow/` and move the old copy outside the skills directory so both versions don't trigger. Start a new Claude session or run `/reload` in Pi after installing. To invoke explicitly, use `/swe-workflow` in Claude or `/skill:swe-workflow` in Pi.
 
 ## Claude Code
 

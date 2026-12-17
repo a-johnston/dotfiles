@@ -1,0 +1,35 @@
+# Design and planning
+
+Start with the outcome the user needs and how you'd know it works. Inspect the existing owners,
+callers, and constraints. Lead with what you found, not a questionnaire.
+
+## Challenge the costly parts
+
+- Map each consequential requirement to the paths that must implement and maintain it. Name
+  the owners, shared contracts and consumers affected. Estimate size and uncertainty from the
+  code; a small edit can impose a large obligation.
+- Look for requirements whose incremental value may not justify their cost. For example, an
+  all-time aggregate might need separate mechanisms for both live updates and historical
+  backfills. Ask what it adds over the longest rolling window before building both paths.
+- Present credible alternatives as they emerge, including simpler behavior. Explain what each
+  saves and gives up, and recommend one. Don't invent options to fill a quota. When the answer
+  hinges on an unknown, propose the smallest investigation that would settle it.
+
+## Plan only as far as useful
+
+Keep the design in the conversation by default. For work with dependencies, identify the
+steps, what each delivers, what later steps need, and how to verify the result. Flag likely
+failure modes and gaps in the checks for review. Describe behavior, not test names or code
+structure, unless a specific contract matters.
+
+When the work needs several plans, keep an overview of the parts that can land separately,
+their order, and decisions they share. Plan the next part in detail against the actual code.
+Revisit later plans as earlier parts land.
+
+Write a design document when requested, required by the project, or useful as a shared reference
+across parts. Use the project's location or `docs/designs/YYYY-MM-DD-<topic>.md` on the work
+branch. Use the ledger for resuming work, not a second copy of the design.
+
+A written design should record the agreement, not introduce new decisions by implication.
+Surface any new tradeoff, departure, or unresolved question in the conversation and settle it
+before relying on it. Don't require the user to find changes by rereading the document.

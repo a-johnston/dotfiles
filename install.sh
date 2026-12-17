@@ -8,15 +8,15 @@ repo=$(CDPATH= cd -P "$(dirname "$0")" && pwd -P)
 link() {
     src="$repo/$1"
     dest="$HOME/$2"
-    if [ ! -f "$src" ]; then
-        printf 'Missing source file: %s\n' "$src" >&2
+    if [ ! -f "$src" ] && [ ! -d "$src" ]; then
+        printf 'Missing source: %s\n' "$src" >&2
         return 1
     fi
     if [ "$dest" -ef "$src" ]; then
         [ -L "$dest" ] && return 0
         printf 'Refusing to link %s to itself\n' "$dest" >&2
         return 1
-    elif [ -f "$dest" ] && [ ! -L "$dest" ] && cmp -s "$src" "$dest"; then
+    elif [ -f "$src" ] && [ -f "$dest" ] && [ ! -L "$dest" ] && cmp -s "$src" "$dest"; then
         ln -sf "$src" "$dest"
     elif [ -e "$dest" ] || [ -L "$dest" ]; then
         printf 'Refusing to replace %s; compare it with %s before moving it aside\n' "$dest" "$src" >&2
@@ -49,3 +49,11 @@ link claude/commands/taint.md .claude/commands/taint.md
 link claude/commands/untaint.md .claude/commands/untaint.md
 link claude/settings.json .claude/settings.json
 link pi/AGENTS.md .pi/agent/AGENTS.md
+
+# Link each bundle, not the parent directory shared with other skill installers.
+for skill in "$repo"/skills/*; do
+    [ -f "$skill/SKILL.md" ] || continue
+    name=${skill##*/}
+    link "skills/$name" ".claude/skills/$name"
+    link "skills/$name" ".pi/agent/skills/$name"
+done

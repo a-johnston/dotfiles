@@ -1,0 +1,68 @@
+---
+name: swe-workflow
+description: Use for changes to code or project docs beyond a quick fix, software design and planning, code reviews, and retrospectives on development or verification. Skip ordinary questions and explanations.
+---
+
+# Software engineering workflow
+
+Follow personal and project instructions for worktrees, checks, commits, and landing. Set up
+any required worktree **before the first repository edit**, including a spec or plan.
+If asked for just one stage, do that stage and stop. For a standalone review, use
+[references/review.md](references/review.md) and report findings without making changes.
+
+## Work out what to build
+
+Inspect the relevant code and constraints before asking questions. Keep two questions separate:
+what behavior is still undecided, and how far does the implementation reach?
+
+- For contained work, settle any open questions in the conversation and proceed. No formal
+  plan or size announcement needed.
+- For substantial work, use [references/design.md](references/design.md). Explain the cost
+  drivers and meaningful alternatives before committing to an approach. A precise request
+  can still be surprisingly expensive to implement.
+- Bring related questions together with recommendations. If one answer affects another,
+  explain the dependency so the user can consider them together.
+
+## Implement
+
+- Decide routine details yourself. Pause for an unplanned change to a shared contract, a
+  departure from agreed behavior, or a substantial increase in cost or reach. Explain the
+  tradeoff and settle it with the user before proceeding. Confirm authorization before
+  irreversible, outward-facing, or security-sensitive actions.
+- Verify consequential assumptions about dependencies. Start with the relevant version's
+  documentation. Check source or run a focused experiment when the contract is unclear;
+  inspect source when specifically asked. Distinguish guarantees, observations, and guesses.
+- Prefer a failing regression test for a reproducible bug. For other changes, write tests first
+  when they help clarify behavior. Check that a failure demonstrates the intended problem,
+  not just a missing implementation detail. Use integration checks, diagnostics, or specific
+  manual checks where they give better evidence.
+- Work in this session by default. Delegate only when authorized and supported; see
+  [references/subagents.md](references/subagents.md) for sequential and parallel work.
+
+### Leave enough context to resume
+
+Start a short, disposable ledger as soon as losing context would mean repeating meaningful
+work or guessing at a decision. Don't try to predict compaction. Before a handoff, check
+whether someone with just the checkout and the request could pick up where you left off.
+
+In a Git worktree, use `ledger.md` under the directory reported by `git rev-parse --absolute-git-dir`
+from that worktree. Never commit it. If unavailable, put the essentials in the handoff.
+Keep it current rather than appending a transcript:
+
+- The intended outcome, decisions and reasons not evident from the code, and open questions.
+- Where to resume, blockers, and costly investigations or verification gaps worth remembering.
+- What was verified, under what conditions, and what still needs checking.
+
+On resumption, check the current diff, history, and working tree. Git tells you what changed;
+the ledger explains why. Recheck evidence that may predate an amendment, rebase, or later edit.
+
+## Review and hand off
+
+- For a contained change, reread the diff against the request. For substantial work, use the
+  [review checklist](references/review.md) over the whole change. Prefer a fresh reviewer when
+  authorized and available; otherwise identify your review as a self-review.
+- Run the applicable checks on the final version. Report material deviations, remaining risks,
+  and what was and wasn't verified. Follow the separate approval process for landing.
+- Look back on execution after substantial work or when asked, using
+  [references/retrospective.md](references/retrospective.md). Flag useful process improvements
+  even on smaller tasks. Raise blockers when they occur.
