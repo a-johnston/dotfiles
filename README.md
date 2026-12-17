@@ -1,1 +1,0 @@
-Collection of a bunch of common files which are synced between machines. Run `./install.sh` from a checkout to setup links. Installer complains about existing/mismatched files and does not auto-resolve conflicts.
