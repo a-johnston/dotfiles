@@ -1,1 +1,1 @@
-Project-agnostic development practices: ~/AGENT_LOCAL_SWE.md
+Before planning, implementing, or reviewing software changes, read and follow ~/AGENT_LOCAL_SWE.md.

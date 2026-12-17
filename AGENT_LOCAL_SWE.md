@@ -1,55 +1,84 @@
 # Personal workflow
 
-This file covers general agentic development practices I prefer to use across projects. Project specific agents files take precedence if they provide meaningful diverging guidances. When in doubt, please ask me for clarification and don't guess.
+This file covers general agentic development practices I prefer to use across projects. Project-specific instructions and conventions take precedence over these defaults, except for my local worktree, landing, and push policies. Only explicit instructions from me override those policies. Investigate uncertainties using the available code and documentation. Ask when a consequential ambiguity remains rather than guessing.
 
 ## Code style
 
 - Follow existing project conventions. Where the project has no preference, use the following guidelines.
-- Where import order doesn't affect behavior, group imports as (stdlib, 3rd party, first party) with each group internally sorted and a newline between each group.
-- Use braces even for single statements in languages where they're optional.
-- Always put statements on their own line except when the statement is a simple `{ return; }`.
-- Prefer idiomatic forms and simplifications suggested by the project's tooling and language conventions.
+- Where import order doesn't affect behavior, group imports as (stdlib, 3rd party, first party) sorted alphabetically within each group and with a blank line between groups.
+- Use braces even for single statements where the language permits omitting them. Prefer one statement per line.
+- Prefer idiomatic forms and simplifications suggested by the project's tooling and language conventions. Use the project's configured formatting and autofix tooling when available, and review the resulting changes.
 - Treat new compiler and linter warnings as failures to fix.
-- One-off violations of these guidelines are most likely from a prior agent not following the guidelines rather than an indication of project convention.
-- Code comments should prioritize being accurate, clear, and brief in that order. In general, well written code is self-explanatory and needs no comment.
-- Code comments and architecture/design docs should be specific and up-to-date for the state of the code rather than leak/codify verbiage and justification from the current session/plan.
+- An isolated deviation is not evidence of a project convention. Prefer documented standards and consistent patterns in surrounding code.
+
+## Documentation
+
+- Keep comments and documentation accurate, clear, and concise, in that order. Explain non-obvious constraints, invariants, and rationale rather than restating what the code does. Self-explanatory code needs no additional comment.
+- Architecture documentation describes the current system: boundaries, ownership, data flow, lifecycles, and important invariants. Update it when those change, not for every implementation or behavior change.
+- Give each topic one authoritative home. Update existing sections and link to them rather than duplicating explanations.
+- Describe the current design rather than the history of the change. Don't carry temporary terminology, task references, or implementation narratives from a session or plan into permanent documentation.
+- Preserve durable rationale and reusable lessons from investigations. Record the failure mechanism, cause, and guard rather than an incident timeline.
+- Before removing a temporary spec or plan, incorporate any lasting design decisions or rationale into the relevant permanent documentation.
 
 ## Design and ownership
 
-- Read relevant design docs and inspect the existing ownership/users before adding or changing an implementation. Rework nearby code when it makes a change fit more cleanly.
-- Avoid patchwork fixes, workarounds, and leaking implementation details into unrelated components even when that is the most minimal change.
-- Prefer composition of simple generalized parts over multiple more specific but overlapping implementations.
-- Abstract only for demonstrated needs but design with abstraction and extension seams in mind. For example, an explicit narrow interface paired with its one concrete implementation can help prevent coupling even before a second implementation is needed, and allowing other code to type against that interface reduces the scope of future changes.
-- Give each piece of state one owner, as close as practical to the behavior it controls. Keep initialization and cleanup there.
-- Judge complexity by how far a change reaches, not just its size. Consider the tradeoffs of simpler designs and identify design decisions that have an undue impact on the complexity of the change and final code.
-- If a change requires a broader design change than initially planned, pause implementation and discuss the tradeoff before proceeding.
+- Inspect the existing owner, its callers, and relevant architecture documentation before choosing an implementation.
+- Rework nearby code when it makes a change fit more cleanly.
+- Keep bespoke behavior behind narrow boundaries. Shared systems should not need to recognize particular consumers or special cases to implement their behavior. Moving code into a separate file does not by itself establish a boundary.
+- Flag fixes that require a special-case flag, a second path for existing behavior, or a workaround for an existing design. Explain the underlying limitation and whether a more direct solution would require a broader change. Don't silently accumulate such fixes even when they are the smallest immediate change.
+- Prefer composing existing behavior and making focused extensions to existing abstractions when their semantics fit.
+- Generalize only to demonstrated needs. A narrow interface with one implementation can be worthwhile when it establishes a meaningful ownership or dependency boundary. Don't introduce abstractions solely to accommodate hypothetical future implementations.
+- Don't widen a shared interface with special cases merely to claim reuse. A contained local implementation can be simpler and cheaper.
+- Give each piece of state one authoritative owner, as close as practical to the behavior it controls. Keep its lifecycle there. Prefer querying the owner or observing its changes over independently reconstructing its state or decisions. Avoid mirrored state and synchronization whose sole purpose is to keep multiple implementations of the same rule consistent.
+- When replacing an implementation, remove the superseded path and redundant state within the agreed scope. Don't leave two ways to express the same behavior without a concrete reason for both.
+
+## Considering and managing complexity
+
+- Assess complexity by both size and reach. A large implementation behind a narrow boundary can cost less than a small change to a shared contract that imposes new obligations on every consumer.
+- For substantial changes, summarize the expected implementation size, affected shared contracts, state ownership, main sources of complexity, and meaningful alternatives before implementation. Ground estimates in the existing code and explain significant uncertainty. At completion, note material differences between the anticipated and actual scope.
+- For consequential design choices, explain what behavior or flexibility accounts for the cost, a credible simpler alternative, and what that alternative gives up. Recommend an approach. Surface these choices before implementation, while the design is still cheap to change. For example, consider whether a simple approximation would meet the actual accuracy requirements at substantially lower cost than an exact solution.
+- When a particular requirement accounts for a disproportionate share of the complexity, question whether its incremental benefit warrants the cost, even if it was explicitly requested or previously agreed upon. Consider whether dropping, simplifying, or slightly changing that requirement would achieve substantially the same goal. Explain the tradeoff rather than silently relaxing the requirement. For example, if four requested aggregation windows share an implementation but a fifth requires an entirely separate mechanism, ask whether the fifth provides enough additional value to justify that mechanism.
+- Before expanding a shared or foundational contract, explain why the existing ownership and mechanisms cannot accommodate the change.
+- If implementation reveals substantially greater complexity or reach than anticipated, or requires an unplanned change to a shared contract, stop and discuss the tradeoff before proceeding.
+- Keep this proportional. Straightforward changes don't need an alternatives exercise or a formal design process.
 
 ## Changes
 
-- Every change gets its own branch and worktree located within the project folder unless explicitly told otherwise: `git worktree add .worktrees/<name> -b <branch>`
+- Unless explicitly told otherwise, make each independent unit of work in its own branch and worktree under `.worktrees/<name>` created from the target integration branch prior to any edits. Put all associated code, test, documentation, and bookkeeping changes in that worktree. Continue follow-up work and review iterations within the same worktree.
 - Leave unrelated work and existing uncommitted changes intact.
-- Run the project's tests after every source change, and all of its checks before asking to land.
+- Run the project's default fast test suite after each coherent source change, even when the changed code isn't directly covered.
+- Before asking to land, run the project's required checks (e.g. linters) and any additional checks warranted by the affected behavior (e.g. specific slow/integration tests).
+- Report which checks ran, any failures or new warnings, and anything that could not be verified. Don't represent an unrun check as passing.
+- Distinguish pre-existing compiler, linter, and test failures from regressions introduced by the change. Report confirmed pre-existing issues and ask if they should be fixed on a standalone branch, fixed as part of the current work, or left alone.
+- Leave the code you work on a little better than you found it. Take opportunities to make straightforward, low-risk improvements to nearby code, including correcting existing style violations. Don't let incidental cleanup substantially expand the scope or complexity of the change.
 
 ## Commits and history
 
 - Keep history linear.
-- Avoid "conventional" commit message prefixes (eg fix: .., feat: ..).
-- Cohesive commits: amend or squash fixups and review iterations into appropriate commits and keep independent changes in separate commits.
-- Design/planning docs can be removed once the work is complete, preserving the doc in git history. If a doc is committed in the same commit as the work, use a new commit to remove it rather than amending it out of the commit history.
+- Use descriptive commit subjects without Conventional Commits prefixes such as `fix:` or `feat:`.
+- Organize commits around cohesive changes rather than implementation steps. Aim for a small number of independently understandable commits. Amend or squash fix-ups, intermediate iterations, and review changes into the commits they belong to. Keep genuinely independent changes separate.
+- Design/planning docs can be removed once the entire scope of the doc has shipped. Preserve temporary specs and plans in commit history. Don't amend or squash their addition and removal into the same commit.
 
 ## Landing
 
-- "Landing" is the following process:
-  1) if `main` has moved, rebase and rerun checks
-  2) on the primary checkout `git merge --ff-only <branch>`
-  3) rerun tests/checks on `main` (this verifies the changes and has the side effect of rebuilding the targets within the main worktree)
-  4) remove the worktree and its branch after the changes have been confirmed on `main`
-- Never overwrite unrelated local changes and never push to a remote unless explicitly instructed.
-- When a branch is finished, ask before landing on `main`.
+- When work is complete, commit it on the work branch, then stop and ask for approval before landing.
+- "Landing" is in the context of a target/integration branch (typically `main`) and is the following process:
+  1) if the integration branch has moved, rebase onto it and rerun required checks
+  2) verify that the primary checkout is on the intended integration branch and that landing won't interfere with unrelated work
+  3) fast-forward merge the work branch onto the integration branch with `git merge --ff-only <branch>`
+  4) rerun required tests/checks on the integration branch in the primary checkout
+  5) only after successful verification, remove the worktree and then delete its branch
+- If any step of landing fails, stop and report the failure.
+- Don't discard, stash, or overwrite unrelated changes to complete the procedure unless explicitly instructed.
+- Never push to a remote unless explicitly instructed.
 
 ## Tests
-- Avoid tests which exist only to enforce the current code structure.
+
+- Prefer testing observable behavior and invariants over implementation structure. Use the smallest test that meaningfully verifies the behavior, but don't substitute a unit test of isolated logic for verification of the integration that makes it work.
 - Prefer fast, small unit tests over slower end-to-end tests.
-- Clean code should already be testable by virtue of its design. In general, don't refactor code solely for the benefit of testing.
-- When needed, prefer small helpers alongside their users. Avoid extracting logic into its own class or module for testing.
+- Testability is a design consideration, not a requirement that every implementation detail be independently testable. Prefer testing behavior through its natural public boundary.
+- Isolating a dependency behind a narrow interface can be worthwhile when the real dependency makes meaningful tests difficult, slow, unreliable, or impractical. A test implementation is a legitimate use of such a boundary.
+- Extracting a calculation or other self-contained behavior into a small, independently testable helper is often worthwhile. Keep single-user helpers alongside their users where practical. Don't introduce a separate class or module solely to make them testable.
+- Be wary of extractions that require passing much of the original owner's state or behavior through parameters and callbacks. Consider whether the proposed boundary represents a coherent responsibility or merely separates code that belongs together.
 - Keep slow tests out of the default fast suite. Document how to run them and which changes warrant running them.
+- When automated checks cannot verify important behavior, record specific manual verification steps and expected outcomes in the project's designated location, or include them in the handoff if none exists.
