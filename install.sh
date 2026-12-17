@@ -7,7 +7,7 @@ repo=$(CDPATH= cd -P "$(dirname "$0")" && pwd -P)
 # The checkout is the source of truth; only replace identical regular files.
 link() {
     src="$repo/$1"
-    dest="$HOME/$2"
+    dest="$HOME/${2-$1}"
     if [ ! -f "$src" ] && [ ! -d "$src" ]; then
         printf 'Missing source: %s\n' "$src" >&2
         return 1
@@ -27,11 +27,11 @@ link() {
     fi
 }
 
-link .gitignore .gitignore
-link .gitconfig .gitconfig
-link .tmux.conf .tmux.conf
-link .vimrc .vimrc
-link AGENT_LOCAL_SWE.md AGENT_LOCAL_SWE.md
+link .gitignore
+link .gitconfig
+link .tmux.conf
+link .vimrc
+link AGENT_LOCAL_SWE.md
 link config.fish .config/fish/config.fish
 link gruvbox.vim .vim/colors/gruvbox.vim
 link zed_settings.json .config/zed/settings.json
