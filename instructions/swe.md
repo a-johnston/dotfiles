@@ -63,7 +63,7 @@ This file covers general agentic development practices I prefer to use across pr
 
 ## Landing
 
-- **Protected:** changing `main`, the original integration target (even if different), or the primary checkout requires my explicit approval. A repository rule to edit them directly isn't approval. When the task or milestone is complete, commit the work and stop for approval before landing on the original target in the primary checkout.
+- **Protected:** changing `main`, the original integration target (even if different), or the primary checkout requires my explicit approval. A repository rule to edit them directly isn't approval. When the task or milestone is complete, commit the work and stop for approval before landing on the original target in the primary checkout. Ask to land the branch by name without restating the landing procedure below.
 - **Within the milestone:** after review and verification, you may land other branches created for this work into your own work branch in its linked worktree without asking. A worker doesn't inherit control of the parent's branch or checkout.
 - For either kind of landing:
   1) if the receiving branch has moved, rebase the incoming branch onto it and rerun required checks

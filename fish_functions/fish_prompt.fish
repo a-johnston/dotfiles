@@ -27,5 +27,9 @@ function fish_prompt --description 'Write out the prompt'
     set -l statusb_color (set_color $bold_flag $fish_color_status)
     set -l prompt_status (__fish_print_pipestatus "[" "]" "|" "$status_color" "$statusb_color" $last_pipestatus)
 
+    if set -q SSH_CONNECTION; or set -q SSH_CLIENT
+	echo -n -s (set_color yellow) "["(prompt_hostname)"] " $normal
+    end
+
     echo -n -s (set_color $color_cwd) (prompt_pwd) $normal (fish_vcs_prompt) $normal " "$prompt_status $suffix " "
 end
