@@ -4,12 +4,69 @@ set -eu
 : "${HOME:?HOME must be set}"
 repo=$(CDPATH= cd -P "$(dirname "$0")" && pwd -P)
 
+usage() {
+    printf 'Usage: %s [--diff | --force]\n' "$0"
+}
+
+mode=install
+while [ "$#" -gt 0 ]; do
+    case "$1" in
+        -d|--diff)
+            if [ "$mode" = force ]; then
+                printf 'Cannot combine --diff and --force\n' >&2
+                exit 2
+            fi
+            mode=diff
+            ;;
+        -f|--force)
+            if [ "$mode" = diff ]; then
+                printf 'Cannot combine --diff and --force\n' >&2
+                exit 2
+            fi
+            mode=force
+            ;;
+        -h|--help)
+            usage
+            exit 0
+            ;;
+        --)
+            shift
+            break
+            ;;
+        *)
+            usage >&2
+            exit 2
+            ;;
+    esac
+    shift
+done
+
+if [ "$#" -ne 0 ]; then
+    usage >&2
+    exit 2
+fi
+
 failures=0
 link() {
     try_link "$@" || failures=$((failures + 1))
 }
 
-# The checkout is the source of truth; only replace identical regular files.
+show_diff() {
+    src=$1
+    dest=$2
+    if [ -L "$dest" ]; then
+        printf 'Conflict (symlink): %s -> %s (expected %s)\n' "$dest" "$(readlink "$dest")" "$src"
+    fi
+    if [ -f "$src" ] && [ -f "$dest" ]; then
+        diff -u "$dest" "$src" || true
+    elif [ -d "$src" ] && [ -d "$dest" ]; then
+        diff -ru "$dest" "$src" || true
+    else
+        printf 'Conflict (type mismatch): %s vs %s\n' "$dest" "$src"
+    fi
+}
+
+# The checkout is the source of truth; only replace identical regular files or broken links unless --force is set.
 try_link() {
     src="$repo/$1"
     dest="$HOME/${2-$1}"
@@ -21,12 +78,32 @@ try_link() {
         [ -L "$dest" ] && return 0
         printf 'Refusing to link %s to itself\n' "$dest" >&2
         return 1
+    fi
+
+    if [ -L "$dest" ] && [ ! -e "$dest" ]; then
+        if [ "$mode" = diff ]; then
+            printf 'Would replace broken link: %s -> %s (expected %s)\n' "$dest" "$(readlink "$dest")" "$src"
+            return 0
+        fi
+        rm -f "$dest" && ln -s "$src" "$dest" && return 0
     elif [ -f "$src" ] && [ -f "$dest" ] && [ ! -L "$dest" ] && cmp -s "$src" "$dest"; then
+        [ "$mode" = diff ] && return 0
         ln -sf "$src" "$dest" && return 0
     elif [ -e "$dest" ] || [ -L "$dest" ]; then
-        printf 'Refusing to replace %s; compare it with %s before moving it aside\n' "$dest" "$src" >&2
+        if [ "$mode" = diff ]; then
+            show_diff "$src" "$dest"
+            return 0
+        elif [ "$mode" = force ]; then
+            if [ -d "$dest" ] && [ ! -L "$dest" ]; then
+                printf 'Refusing to remove directory %s; move it aside manually\n' "$dest" >&2
+                return 1
+            fi
+            rm -f "$dest" && ln -s "$src" "$dest" && return 0
+        fi
+        printf 'Refusing to replace %s; run with --diff to compare or --force to overwrite\n' "$dest" >&2
         return 1
     else
+        [ "$mode" = diff ] && return 0
         mkdir -p "${dest%/*}" && ln -s "$src" "$dest" && return 0
     fi
     printf 'Failed to link %s to %s\n' "$dest" "$src" >&2
