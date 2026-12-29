@@ -35,14 +35,14 @@ set -l script "$tree/.venv/bin/activate.fish"
 echo 'touch "$HOME/activated"' >>"$script"
 
 # Neither startup nor a noninteractive command can approve a script.
-set -p fish_function_path "$repo/fish_functions"
+set -p fish_function_path "$repo/fish/functions"
 cd "$tree/src"; or exit 1
-source "$repo/config.fish" 2>"$tmp/hint"; or exit 1
+source "$repo/fish/config.fish" 2>"$tmp/hint"; or exit 1
 expect_venv ''
 string match -q '*autovenv*' <"$tmp/hint"; or exit 1
 $fish --no-config -c '
-    set -p fish_function_path "$argv[1]/fish_functions"
-    source "$argv[1]/config.fish"; or exit 1
+    set -p fish_function_path "$argv[1]/fish/functions"
+    source "$argv[1]/fish/config.fish"; or exit 1
     autovenv
     not set -q VIRTUAL_ENV
 ' "$repo" 2>"$tmp/errors"; or exit 1
@@ -78,8 +78,8 @@ ln -s "$tree/.venv" "$tmp/.venv"; or exit 1
 mkdir -p "$fresh/.venv/bin"; or exit 1
 ln -s "$script" "$fresh/.venv/bin/activate.fish"; or exit 1
 $fish --no-config -c '
-    set -p fish_function_path "$argv[1]/fish_functions"
-    source "$argv[1]/config.fish"; or exit 1
+    set -p fish_function_path "$argv[1]/fish/functions"
+    source "$argv[1]/fish/config.fish"; or exit 1
     cd "$HOME"; or exit 1
     test "$VIRTUAL_ENV" = "$argv[2]/.venv"; or exit 1
     cd "$argv[3]"; or exit 1

@@ -37,14 +37,14 @@ link .gitignore
 link .gitconfig
 link .tmux.conf
 link .vimrc
-link config.fish .config/fish/config.fish
+link fish/config.fish .config/fish/config.fish
 link gruvbox.vim .vim/colors/gruvbox.vim
 link zed_settings.json .config/zed/settings.json
 
 for dir in functions conf.d; do
-    for file in "$repo"/fish_"$dir"/*.fish; do
+    for file in "$repo"/fish/"$dir"/*.fish; do
         [ -f "$file" ] || continue
-        link "fish_$dir/${file##*/}" ".config/fish/$dir/${file##*/}"
+        link "fish/$dir/${file##*/}" ".config/fish/$dir/${file##*/}"
     done
 done
 
